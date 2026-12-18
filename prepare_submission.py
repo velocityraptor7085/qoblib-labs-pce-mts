@@ -142,6 +142,11 @@ def package_method(work, method, meta, jobs):
 def write_pr(work,entries,meta):
     roots = '\n'.join(f'- `{r}/`' for r,_,_ in entries)
     ref = meta['reference'] if meta else 'DRAFT: add a stable public reference before opening the PR.'
+    fourth = any('_PassiveMTS_' in root for root,_,_ in entries)
+    extra_files = ' PassiveMTS has ten witnesses (indices 0–9) instead of five.' if fourth else ''
+    extra_notes = (' PassiveMTS is a separate CPU-only follow-up with ten fresh trials per length. '
+                   'It monitors edits of adjacent odd-length donors on 30 even lengths. Its 600 '
+                   'additional control runs are excluded from this submission.' if fourth else '')
     body = f'''## Change type
 
 - [x] New submission package
@@ -150,14 +155,14 @@ def write_pr(work,entries,meta):
 
 ## Scope
 
-`02-labs`, `labs002` through `labs100` inclusive. Three distinct submissions:
+`02-labs`, `labs002` through `labs100` inclusive. {len(entries)} distinct submissions:
 
 {roots}
 
 ## Where the details are
 
 - Each root includes a `README.md` with the full protocol, hardware, versions, seeds and disclosures.
-- Summaries: `labsNNN/labsNNN_summary.csv`. The five witnesses are `labsNNN/solutions/labsNNN_solution_0.sol` through `_4.sol`.
+- Summaries: `labsNNN/labsNNN_summary.csv`. The three original entries have five witnesses each, `labsNNN/solutions/labsNNN_solution_0.sol` through `_4.sol`.{extra_files}
 - Per-trial incumbent traces: `labsNNN/labsNNN_objective_time_series.json`.
 - Reproduction materials: {ref}
 
@@ -185,7 +190,7 @@ def write_pr(work,entries,meta):
 
 ## Notes for reviewers
 
-The two PCE arms share trained angles, but use different measurements. Their scores include classical post-processing. The higher-budget classical entry is a separate performance baseline, not a runtime-matched control. The reference materials include the equal-generation classical and shuffled-correlator controls. No quantum speedup or new best-known value is claimed.
+The two PCE arms share trained angles, but use different measurements. Their scores include classical post-processing. The higher-budget classical entry is a separate performance baseline, not a runtime-matched control. The reference materials include the equal-generation classical and shuffled-correlator controls.{extra_notes} No quantum speedup or new best-known value is claimed.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 '''

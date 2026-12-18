@@ -1,4 +1,4 @@
-# Quantum-assisted search for low-autocorrelation binary sequences
+# Classical and quantum-assisted search for low-autocorrelation binary sequences
 
 **Archit Chadalawada and Dhinakaran Vinayagamurthy · IBM Quantum**
 
@@ -6,7 +6,21 @@ Reproduction materials for a comparison across all 99 [QOBLIB LABS](https://gith
 
 [Research brief](RESEARCH-BRIEF.md) · [Technical report and timing analysis](TECHNICAL-REPORT.md) · [Method](METHOD.md) · [Reproduce offline](REPRODUCE.md)
 
-## What the hardware did
+## PassiveMTS: a separate classical follow-up
+
+[Full report](passive-suite/README.md) · [Method](passive-suite/METHOD.md) · [Frozen protocol](passive-suite/PROTOCOL.md) · [Results by length](passive-suite/results/lengths.csv) · [Archived runs](artifacts/passive-suite/)
+
+For even lengths 42–100, PassiveMTS searches neighboring odd lengths and records the best endpoint edit it encounters. A final unrestricted search refines the candidates. At the remaining lengths, the algorithm is identical to direct mixed MTS. This CPU-only study used ten fresh trials per length, not the five trials in the original experiment.
+
+| Ten-trial policy | Lengths matching reference | Reference hits | Mean reference / best | Mean seconds/trial |
+|---|---:|---:|---:|---:|
+| Direct mixed MTS | 62/99 | 551/990 | 94.95% | 0.727 |
+| Edit final donor winners only | 62/99 | 561/990 | 96.44% | 0.674 |
+| **PassiveMTS** | **66/99** | **577/990** | **96.89%** | **0.692** |
+
+The first two rows are matched controls, not proposed entries. Both share unchanged observations with PassiveMTS at 69 lengths. The archive therefore has 1,590 distinct trials. PassiveMTS matched the length-100 reference energy of 578 in three trials, without proving optimality. The original three methods and their observations remain available at [the first release](https://github.com/velocityraptor7085/qoblib-labs-pce-mts/tree/ef09efa8937db0e9fb1a5896f802b11e861a01ce).
+
+## Original experiment: what the hardware did
 
 Each trial trained a four- or six-qubit circuit locally. IBM Kingston or Qiskit Aer measured products of Pauli operators in three bases. The resulting correlations produced one sign-rounded sequence and 19 randomized starting sequences. A classical memetic tabu search (MTS) improved them. Classical search used both general and skew-symmetric moves at odd lengths and unrestricted moves at even lengths. All final sequences were scored on the full objective.
 

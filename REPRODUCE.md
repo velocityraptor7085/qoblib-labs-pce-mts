@@ -32,7 +32,17 @@ Use new output directories. The commands do not use an IBM account. The exact sa
 .venv/bin/python time_control.py --input rerun/local --out rerun/longer
 ```
 
-### Regenerate the three review directories
+### Verify the separate PassiveMTS campaign
+
+The [frozen protocol](passive-suite/PROTOCOL.md) and [method](passive-suite/METHOD.md) describe the CPU-only study. `artifacts/passive-suite/` contains 990 candidate trials and 600 matched controls. For the unchanged lengths the three policies share one set of observations. Do not count controls as submission trials. [Replay instructions](passive-suite/README.md#files-and-reproduction) cover the extra native library and offline validation. The following analysis uses only the saved records and the official Rust checker built in the next section:
+
+```sh
+python3 -I passive-suite/analyze.py --binary build/check_labs --out replay-passive
+```
+
+Compare the four output CSVs to `passive-suite/results/`. The separate campaign does not replace the five-trial classical baseline or modify IBM results. The earlier timing study in `runtime-data/` predates PassiveMTS.
+
+### Regenerate the original three review directories
 
 Use a trusted local checkout of `ZIB-AOPT/QOBLIB` at `55384509a610f040bea517a6c16079ce5c4edf0d` for validation. `QOBLIB` must point to its root. Inspect the official checker sources first. The Rust checker for this revision has no third-party dependencies. The validator checks the official CSV, file layout, and every trace's final energy against its own submitted sequence. Return code 20 from `check_labs` means a valid but suboptimal string; the methods do not claim an optimality bound.
 
@@ -43,3 +53,14 @@ rustc --edition 2021 -O "$QOBLIB/02-labs/check/src/bin/check_labs.rs" -o build/c
 ```
 
 An export without identity metadata is a local review copy. Dates and folder names change with the date of export; energies and archived timings do not. Submission responsibility and AI disclosure belong to the human submitter. No tool here opens a PR.
+
+### Assemble all four entries together
+
+Use a private `identity.json` outside the repository. Provide `author` and `affiliation` (matching comma-separated lists), `slug` (letters, digits and hyphens), `reference` (the public HTTPS permalink for this four-method revision), `ai_tool_model` (tool and model versions), and `human_reviewed` (boolean `false` for the named review kit). This command reads only the recorded experiments and does not contact IBM or GitHub:
+
+```sh
+.venv/bin/python -I prepare_four.py --identity ../identity.json --out submission-kit-review \
+  --checker "$QOBLIB/misc/ci/check_submission.py" --binary build/check_labs
+```
+
+The kit includes 396 CSVs, 396 histories, 2,475 solutions, four submission READMEs, PR text and validation commands. Only after reviewing the measurements, attribution and sources, set `human_reviewed` to `true` and run again with `--final` and a fresh output directory. Copy only the four method directories into the fork; do not include the 600 control runs. Check the current [contribution rules](https://github.com/ZIB-AOPT/QOBLIB/blob/main/CONTRIBUTING.md) and [AI policy](https://github.com/ZIB-AOPT/QOBLIB/blob/main/AI_POLICY.md). A human must complete the checklist and open the PR.

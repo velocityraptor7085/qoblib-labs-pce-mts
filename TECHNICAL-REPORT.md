@@ -2,7 +2,19 @@
 
 **18 December 2026 · 99 unrestricted QOBLIB lengths · 495 IBM trials · 219 billed QPU seconds**
 
-## 1. Runtime verdict
+## Follow-up: passive bidirectional transfer (classical only)
+
+The [frozen ten-trial study](passive-suite/README.md) directly tested the even-length proposal in Section 8. On even lengths 42–100 the solver monitors adjacent odd-length searches and retains the best endpoint edit it sees, without changing the donor walk. Other lengths keep direct mixed MTS. These are new trials, not additions to the original five-run campaigns. The original hardware and control results below remain unchanged.
+
+| New comparison, ten trials per length | Lengths matching reference | Mean reference / best | Mean wall s/trial |
+|---|---:|---:|---:|
+| Direct mixed MTS | 62/99 | 94.95% | 0.727 |
+| Transfer only the final donor winner | 62/99 | 96.44% | 0.674 |
+| **Passive bidirectional MTS** | **66/99** | **96.89%** | **0.692** |
+
+At matched elapsed time on the 17 largest even lengths, passive transfer lowered median energy by 14.57% on average versus direct search and 1.43% versus final-only transfer. The much larger first contrast measures the entire donor strategy, not just monitoring. The [ten-trial comparison](passive-suite/results/lengths.csv) favored passive over Quicopt on 21 best energies, tied on 60 and lost on 18. Quicopt still matched more references (69/99). On the 34 lengths above 66, passive reached within 25% of the reference in at least half the runs on 34 lengths versus 21 for Quicopt. The [crossing times](passive-suite/results/targets.csv) use the same definition as Section 6 and inherit the same limitations, especially shared preprocessing and differences in logging. No new best-known value was established. The new solver is a separate candidate, not part of the original three-entry release.
+
+## 1. Runtime verdict for the original study
 
 **Our strongest runtime result is classical.** With 25,000 generations, the mixed classical search matched 61 references in 0.678 seconds per trial on average. The IBM hybrid matched 58 in 1.571 seconds. At the same 5,000-generation cap, replacing random initialization with hardware readout increased coverage from 53 to 58 lengths, but both methods hit the reference in 245 of 495 trials. The hardware pipeline took **11.9 times as long** on average under the submission's time allocation convention.
 

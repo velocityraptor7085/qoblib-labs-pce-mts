@@ -1,0 +1,38 @@
+{
+ "created": "2026-12-18T10:29:19.765349+00:00",
+ "config": {
+  "workers": 8,
+  "trials": 10,
+  "first_slot": 20,
+  "environment": {
+   "cpu": "Apple M5 Max",
+   "ram_bytes": 38654705664,
+   "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+   "cores": 18,
+   "python": "3.15.2",
+   "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+   "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4",
+    "qiskit-ibm-runtime": "0.52.1"
+   },
+   "sources": {
+    "benchmark.py": "ed10062092ae2bbd6dddc5c19c3733e5b38a111a0ef23f90b16c4769813bb097",
+    "mts.cpp": "4f2ee3f5bee78ba959491b50de79f31826abb2688eb9f57bbe685fbd28ab5396",
+    "run.py": "9bc3da3ccd78613c4d8fa4f86e86d3e18a326618628e02cd25b28056098f3308",
+    "Makefile": "78e7065e13b413fdd035f72eb0186f0391224283ca66da62bd557dc83815766d"
+   }
+  },
+  "files": {
+   "passive-suite/sweep.py": "a95eb081f3ffaaec34f4c64980f574fe329527b37bebf52869188b39afb7dc89",
+   "passive-suite/PROTOCOL.md": "f755fb3ce06cc4ce1f426f3e5bae64135736c32f433ac6c4097a1a1a736cbad4",
+   "transfer-aware/experiment.py": "a6d5a2918ba6389fade69bc53f9a80d79d7ef29a29cd542819be87d2d754bef9",
+   "transfer-aware/target.cpp": "da09248c1bd621d7b7dbca3e42d677f2769deb8c77e0fb1674b320eff5b72ff9",
+   "endpoint-transfer/run.py": "bf4f7777a3924678aeb82624f87ce3085c18977342238e0d65cc630935330285",
+   "build/mts.so": "3a2360834a319c4bb7625daa8143fc32877e81af82825a0925118eeb18904925",
+   "build/target.so": "9bb8130d7e1587f8ae32ac4ced41fa651ab65fcfb74c4b25aafba352f019b0e1"
+  }
+ }
+}

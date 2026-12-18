@@ -116,7 +116,15 @@ These are selected **best energies** from the [same QOBLIB revision](https://git
 
 [PDBOspin](https://github.com/ZIB-AOPT/QOBLIB/tree/55384509a610f040bea517a6c16079ce5c4edf0d/02-labs/submissions/20260704_PDBOspin_Liu) optimizes signs directly with 1,000 candidates in parallel on a GPU per run, five runs per length ([solver code](https://github.com/liuwb17/PDBO)). Quicopt used 25 runs at 100 and shared preprocessing. The short-length ties and the reversal at 100 illustrate why a few best values cannot establish superiority. QOBLIB's `# Successful Runs` can count repeats of a method's **own** best, not necessarily reference hits.
 
-## 7. What this work contributes, and what remains open
+## 7. Follow-up: borrowing a good starting point from a different length
+
+Odd lengths have a useful shortcut: search a mirrored pattern with alternating signs. An even-length string has no single center, but an odd-length neighbor does. For an even target such as 52, try building good strings of length 51 or 53, then add or remove a sign at one end. Editing an end preserves the spacing between all the remaining signs.
+
+A good answer at the neighboring length need not give the best answer after editing. **PassiveMTS** keeps the odd search moving as before, while remembering which visited string gives the best even answer. It collects candidates from eight searches and finishes with unrestricted flips at the target length. This policy applies to the 30 even lengths from 42 to 100. At 100 it uses only length 99. See [Dimitrov](https://arxiv.org/abs/2206.12070) for prior work on neighboring-length checks.
+
+In a separate [ten-trial CPU study](passive-suite/README.md), the policy matched 66 references versus 62 for direct search with the same fresh seeds. At equal elapsed time on the 17 largest even lengths, median energy fell 14.57% on average compared with direct search, but only 1.43% compared with editing just the final odd winners. Most of the gain came from the donor strategy. These are classical results, not extra trials of the quantum methods. The [per-length table](passive-suite/results/lengths.csv) separates all three policies.
+
+## 8. What this work contributes, and what remains open
 
 The contribution is a **controlled, all-length test of one particular combination**: small locally trained circuits, three readouts, one rounded plus 19 randomized starts, and the same mixed classical search for true, shuffled and random inputs. It extends the comparison to even as well as odd lengths and separates seed quality, final quality and accounting. It is not a claim of priority, a reproduction of published scaling fits or evidence that six qubits solved a 100-variable problem unaided.
 
