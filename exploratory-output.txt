@@ -1,0 +1,130 @@
+Exploratory only; not included in the 495-trial hardware submission.
+qoblib-labs-quantum-optimization.ipynb
+Notebook SHA-256: f6029e3d31dbc204a46eeed10ebe3f405941587a4e5ad08ac7a5f6ee82144fea
+Original text outputs only. Notebook figures, local paths and code omitted. In[8] had SciPy COBYLA numerical warnings (divide by zero, overflow, invalid value). In[8] timing covers only one sampler call. In[12] and In[18] summarize earlier data; they are not additional trials.
+
+In[4]
+N = 13 native HUBO: 13 qubits, 36 2-body terms, 125 4-body terms
+Exact optimum E*(13) = 6 (QOBLIB target 6), F*(13) = 14.0833
+Uniform random mean E = 78.00, max |<s|H|s> - E(s)| = 0.000e+00
+qiskit-addon-opt-mapper HUBO qubits (N=13): 13, offset diff: 0.000e+00
+Rosenberg QUBO quadratization blowup at N=6: 6 native spins -> 21 QUBO qubits (at N=53: 1431 QUBO qubits)
+
+In[5]
+Classical MTS (N=13, 20 restarts): best E=6, median E=6.0 (IQR 0.0), median time=6.43 ms (IQR 15.33 ms), hit rate=100%
+
+In[7]
+Compilation audit (N=13, K=40 multi-lag DCQO terms):
+  Default SABRE:   2Q depth = 322, 2Q gates = 582, time = 0.03 s
+  Built-in Rustiq: 2Q depth = 452, 2Q gates = 932, time = 0.02 s
+  Matched control: 2Q depth = 452, 2Q gates = 932
+  QAOA (p=2):      2Q depth = 1354, 2Q gates = 2680
+
+In[8]
+Completed N=13 exact statevector + noisy dry run (0.04 s) and N=27 MPS/PCE local runs.
+
+In[9]
+=== Small-scale verification summary (N = 13, E* = 6, uniform random mean = 78.0) ===
+  Classical MTS (20 restarts): best=6, median=6.0 (IQR 0.0), time=6.43 ms
+  QAOA (p=2, standalone):      best=6, mean=55.05 vs exact 55.33 (rel err 0.005), 95% CI 53.97-56.24, z=-19.84
+  DCQO (K=40, standalone):     best=6, mean=60.12 vs exact 60.32 (rel err 0.003), 95% CI 59.25-60.96, z=-17.07
+  AD-BF-CD (2 rnd, standalone):best=6, mean=59.59 (95% CI 58.80-60.41), z=-20.73 -> +MTS median=6.0 (IQR 0.0)
+  Noisy DCQO dry-run (1% 2Q):  best=6, mean=67.81, z=-9.92
+  Quartic PCE (4q, 5 runs):    median E=58.0 +/- 8.06 (best=30)
+  Sym-PCE (4q, 5 runs):        median E=22.0 +/- 6.40 -> +MTS median=6.0 (IQR 0.0)
+All G3 verification tolerances passed at N = 13.
+
+=== Medium-scale local summary (N = 27, E* = 37, 20 MTS restarts) ===
+  Classical MTS:       best=37, median=57.0 (IQR 13.0), median time=90.8 ms
+  PCE (4q) + MTS:      standalone=297, +MTS best=37, median=57.0 (IQR 4.0)
+  Sym-PCE (4q) + MTS:  standalone=333, +MTS best=37, median=37.0 (IQR 0.0)
+  AD-BF-CD (27q MPS):  best=109, mean=332.8 (95% CI 326.4-338.5), z=-3.18 -> +MTS median=61.0
+
+In[10]
+Classical MTS (N=53 general, 20 restarts): best E=214, median E=244.0 (IQR 17.0), approx=0.794, median time=0.44 s (IQR 0.03 s)
+Classical MTS (N=67 skew-sym, 20 restarts): best E=241, median E=345.0 (IQR 56.0), approx=1.000, median time=0.52 s (IQR 0.02 s)
+Locally warm-started 6-qubit PCE standalone energies: N=53 E=1130 (F=1.24), N=67 skew E=1241 (F=1.81)
+
+In[11]
+Backend: ibm_kingston
+  Large-scale compilation ablation (N=53, 53q): SABRE depth=314 / gates=1192 vs Rustiq depth=969 / gates=4450
+  Arm A Round 1 (N=53 general, 53q): 2Q depth=969, 2Q gates=4450 (control: depth=969, gates=4450)
+  Arm B (N=67 skew, 33q):            2Q depth=968, 2Q gates=3612 (control: depth=968, gates=3612)
+  Arm C (6q PCE, 6q):               2Q depth=7, 2Q gates=10
+  Arm A Round 2 (AD-BF-CD, 53q):   2Q depth=841, 2Q gates=4123
+
+=== Hardware reporting summary (G4, A1, A5) ===
+Backend: ibm_kingston | Shots: 8192 (native), 4096 (PCE) | Repeats: 3
+Error suppression & mitigation: XY4 dynamical decoupling + gate/measurement Pauli twirling (SamplerV2, no extra Estimator resilience)
+Reported QPU time: 88.0 s
+Arm A (N=53 AD-BF-CD, 53q): best E=506 (F=2.78, approx=0.336), mean=1374.7 (95% CI 1369.6-1380.5), repeat z=-0.07 +/- 0.53 -> +MTS median E=248.0 (IQR 17.0, best=210)
+Arm B (N=67 skew, 33q):     best E=569 (F=3.94, approx=0.424), mean=2143.4 (95% CI 2134.0-2154.2), repeat z=-0.37 +/- 0.44 -> +MTS median E=353.0 (IQR 32.0, best=305)
+Arm C (6q PCE, 3 repeats):  N=53 standalone mean E=2204.7 +/- 730.6 -> +MTS median=242.0 (IQR 18.0); N=67 skew standalone mean E=1822.3 +/- 402.1 -> +MTS median=337.0 (IQR 32.0)
+
+In[12]
+=== Complete Cross-Scale Summary Table ===
+Instance        Method                       Best E  Med/Mean E Approx E*/E  z vs ctrl
+--------------------------------------------------------------------------------------
+N=13 (E*=6)     Classical MTS (20x)               6         6.0       1.000        n/a
+N=13 (E*=6)     QAOA p=2 (standalone)             6        55.0       0.109     -19.84
+N=13 (E*=6)     DCQO K=40 (standalone)            6        60.1       0.100     -17.07
+N=13 (E*=6)     AD-BF-CD 2r (standalone)          6        59.6       0.101     -20.73
+N=13 (E*=6)     Quartic PCE 4q (5x)              30        58.0       0.103        n/a
+N=13 (E*=6)     Sym-PCE 4q (5x, novel)           22        22.0       0.273        n/a
+N=27 (E*=37)    Classical MTS (20x)              37        57.0       0.649        n/a
+N=27 (E*=37)    AD-BF-CD 27q MPS + MTS           37        61.0       0.607      -3.18
+N=27 (E*=37)    PCE 4q + MTS                     37        57.0       0.649        n/a
+N=27 (E*=37)    Sym-PCE 4q + MTS (novel)         37        37.0       1.000        n/a
+N=53 (E*=170)   Classical MTS (20x)             214       244.0       0.697        n/a
+N=53 (E*=170)   HW AD-BF-CD 53q + MTS           210       248.0       0.685      -0.11
+N=53 (E*=170)   HW PCE 6q + MTS                 206       242.0       0.702        n/a
+N=67sk (241)    Classical Skew MTS (20x)        241       345.0       0.699        n/a
+N=67sk (241)    HW Arm B 33q + MTS              305       353.0       0.683      -0.66
+N=67sk (241)    HW Sym-PCE 6q + MTS             241       337.0       0.715        n/a
+
+In[14]
+Offline SABRE sweep on ibm_kingston (53q, max_span=8, budget<=320 2Q gates):
+  K=12: 2Q gates=  92 (ctrl   92), 2Q depth= 26 [FITS]
+  K=16: 2Q gates= 124 (ctrl  124), 2Q depth= 27 [FITS]
+  K=20: 2Q gates= 173 (ctrl  173), 2Q depth= 40 [FITS]
+  K=24: 2Q gates= 279 (ctrl  279), 2Q depth= 70 [FITS]
+  K=28: 2Q gates= 408 (ctrl  408), 2Q depth=122 [OVER]
+Offline SABRE sweep on ibm_kingston (33q, max_span=7, budget<=320 2Q gates):
+  K=12: 2Q gates=  62 (ctrl   62), 2Q depth= 32 [FITS]
+  K=16: 2Q gates= 124 (ctrl  124), 2Q depth= 45 [FITS]
+  K=20: 2Q gates= 187 (ctrl  187), 2Q depth= 70 [FITS]
+  K=24: 2Q gates= 270 (ctrl  270), 2Q depth= 72 [FITS]
+  K=28: 2Q gates= 329 (ctrl  329), 2Q depth=104 [OVER]
+
+Offline Branch B (Heron fractional gates, N=53 K=24): 2Q gates=257 (rzz=118), 2Q depth=64
+
+=== Coherent-Window Hardware Results (ibm_kingston, QPU time = 64.0 s) ===
+  N=53 Branch A R1 (SABRE, 279 2Q): mean=1364.8, best=506, z=-1.35 +/- 0.36
+  N=53 Branch A R2 (AD-BF-CD, 283 2Q): mean=1364.5, best=490, z=-1.74 +/- 0.47
+  N=53 Branch B (Fractional, 257 2Q): mean=1356.8, best=434, z=-1.90 +/- 0.32
+  N=67 skew (SABRE, 270 2Q):     mean=2100.8, best=569, z=-6.01 +/- 0.46
+  N=53 +MTS Diverse vs Cloned: diverse med=248.0 (IQR 13.0, best=222) | cloned med=242.0 (IQR 20.0)
+  N=67 skew +MTS Diverse:      med=337.0 (IQR 32.0, best=241)
+
+In[18]
+
+=== Large-Scale General LABS Benchmark — N = 53 (E* = 170) ===
+Method                             Q    2Q  Best E    Med E (IQR)  E*/Med  Δ vs Cls   z-ctrl  MTS(s)
+------------------------------------------------------------------------------------------------------
+Classical MTS (unseeded)           0     0     214  244.0 (17.0)   0.697      +0.0      n/a    0.44
+Control-Seeded MTS (random)        0     0     222  242.0 (13.0)   0.702      -2.0      n/a    0.43
+PCE 6q + Cloned-Seed MTS           6    10     218  246.0 (16.0)   0.691      +2.0      n/a    0.43
+HW 6q PCE + Diverse MTS            6    10     206  242.0 (18.0)   0.702      -2.0      n/a    0.43
+HW 53q Rustiq AD-BF-CD + MTS      53  4450     210  248.0 (17.0)   0.685      +4.0    -0.11    0.43
+HW 53q SABRE Coherent + Diverse   53   283     222  248.0 (13.0)   0.685      +4.0    -1.74    0.42
+HW 53q SABRE Coherent + Cloned    53   283     210  242.0 (20.0)   0.702      -2.0    -1.74    0.44
+
+=== Large-Scale Skew-Symmetric LABS Benchmark — N = 67 (E* = 241) ===
+Method                             Q    2Q  Best E    Med E (IQR)  E*/Med  Δ vs Cls   z-ctrl  MTS(s)
+------------------------------------------------------------------------------------------------------
+Classical Skew MTS (unseeded)      0     0     241  345.0 (56.0)   0.699      +0.0      n/a    0.52
+Control-Seeded Skew MTS            0     0     241  337.0 (32.0)   0.715      -8.0      n/a    0.54
+Sym-PCE 6q + Cloned MTS            6    10     241  337.0 (28.0)   0.715      -8.0      n/a    0.53
+HW 6q Sym-PCE + Diverse MTS        6    10     241  337.0 (32.0)   0.715      -8.0      n/a    0.53
+HW 33q Rustiq DCQO + MTS          33  3612     305  353.0 (32.0)   0.683      +8.0    -0.66    0.53
+HW 33q SABRE Coherent + Diverse   33   270     241  337.0 (32.0)   0.715      -8.0    -6.01    0.52

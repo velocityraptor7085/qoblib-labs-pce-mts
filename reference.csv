@@ -1,0 +1,100 @@
+instance,energy,status
+labs002,1,optimal
+labs003,1,optimal
+labs004,2,optimal
+labs005,2,optimal
+labs006,7,optimal
+labs007,3,optimal
+labs008,8,optimal
+labs009,12,optimal
+labs010,13,optimal
+labs011,5,optimal
+labs012,10,optimal
+labs013,6,optimal
+labs014,19,optimal
+labs015,15,optimal
+labs016,24,optimal
+labs017,32,optimal
+labs018,25,optimal
+labs019,29,optimal
+labs020,26,optimal
+labs021,26,optimal
+labs022,39,optimal
+labs023,47,optimal
+labs024,36,optimal
+labs025,36,optimal
+labs026,45,optimal
+labs027,37,optimal
+labs028,50,optimal
+labs029,62,optimal
+labs030,59,optimal
+labs031,67,optimal
+labs032,64,optimal
+labs033,64,optimal
+labs034,65,optimal
+labs035,73,optimal
+labs036,82,optimal
+labs037,86,optimal
+labs038,87,optimal
+labs039,99,optimal
+labs040,108,optimal
+labs041,108,optimal
+labs042,101,optimal
+labs043,109,optimal
+labs044,122,optimal
+labs045,118,optimal
+labs046,131,optimal
+labs047,135,optimal
+labs048,140,optimal
+labs049,136,optimal
+labs050,153,optimal
+labs051,153,optimal
+labs052,166,optimal
+labs053,170,optimal
+labs054,175,optimal
+labs055,171,optimal
+labs056,192,optimal
+labs057,188,optimal
+labs058,197,optimal
+labs059,205,optimal
+labs060,218,optimal
+labs061,226,optimal
+labs062,235,optimal
+labs063,207,optimal
+labs064,208,optimal
+labs065,240,optimal
+labs066,257,optimal
+labs067,241,best known
+labs068,250,best known
+labs069,274,best known
+labs070,295,best known
+labs071,275,best known
+labs072,300,best known
+labs073,308,best known
+labs074,341,best known
+labs075,329,best known
+labs076,334,best known
+labs077,358,best known
+labs078,347,best known
+labs079,339,best known
+labs080,352,best known
+labs081,372,best known
+labs082,377,best known
+labs083,377,best known
+labs084,430,best known
+labs085,414,best known
+labs086,439,best known
+labs087,431,best known
+labs088,448,best known
+labs089,432,best known
+labs090,453,best known
+labs091,477,best known
+labs092,498,best known
+labs093,486,best known
+labs094,499,best known
+labs095,479,best known
+labs096,520,best known
+labs097,536,best known
+labs098,545,best known
+labs099,577,best known
+labs100,578,best known

@@ -1,0 +1,144 @@
+[
+ {
+  "n": 3,
+  "run": 0,
+  "seed": 20561217,
+  "method": "mts",
+  "generations": 50000,
+  "solution": "100",
+  "energy": 1,
+  "first_seed": 1,
+  "best_seed": 1,
+  "total": 0.009537624995573424,
+  "cpu": 0.009537624995573424,
+  "qpu": 0.0,
+  "tts": 0.00944266599915772,
+  "trace": [
+   {
+    "Time": 0.00944266599915772,
+    "Incumbent": 1
+   },
+   {
+    "Time": 0.009537624995573424,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 3,
+  "run": 1,
+  "seed": 20561227,
+  "method": "mts",
+  "generations": 50000,
+  "solution": "011",
+  "energy": 1,
+  "first_seed": 5,
+  "best_seed": 1,
+  "total": 6.70830049784854e-05,
+  "cpu": 6.70830049784854e-05,
+  "qpu": 0.0,
+  "tts": 3.366700675115735e-05,
+  "trace": [
+   {
+    "Time": 3.362500675115734e-05,
+    "Incumbent": 5
+   },
+   {
+    "Time": 3.366700675115735e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 6.70830049784854e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 3,
+  "run": 2,
+  "seed": 20561237,
+  "method": "mts",
+  "generations": 50000,
+  "solution": "011",
+  "energy": 1,
+  "first_seed": 5,
+  "best_seed": 1,
+  "total": 5.045899888500571e-05,
+  "cpu": 5.045899888500571e-05,
+  "qpu": 0.0,
+  "tts": 2.708299678823352e-05,
+  "trace": [
+   {
+    "Time": 2.708299678823352e-05,
+    "Incumbent": 5
+   },
+   {
+    "Time": 2.708299678823352e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 5.045899888500571e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 3,
+  "run": 3,
+  "seed": 20561247,
+  "method": "mts",
+  "generations": 50000,
+  "solution": "011",
+  "energy": 1,
+  "first_seed": 5,
+  "best_seed": 1,
+  "total": 4.41250012954697e-05,
+  "cpu": 4.41250012954697e-05,
+  "qpu": 0.0,
+  "tts": 2.4666996428377926e-05,
+  "trace": [
+   {
+    "Time": 2.4624996428377926e-05,
+    "Incumbent": 5
+   },
+   {
+    "Time": 2.4666996428377926e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 4.41250012954697e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 3,
+  "run": 4,
+  "seed": 20561257,
+  "method": "mts",
+  "generations": 50000,
+  "solution": "100",
+  "energy": 1,
+  "first_seed": 1,
+  "best_seed": 1,
+  "total": 4.1000006604008377e-05,
+  "cpu": 4.1000006604008377e-05,
+  "qpu": 0.0,
+  "tts": 2.354100971110165e-05,
+  "trace": [
+   {
+    "Time": 2.354100971110165e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 4.1000006604008377e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ }
+]

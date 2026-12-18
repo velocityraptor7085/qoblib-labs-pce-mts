@@ -1,0 +1,30 @@
+{
+ "results": [
+  {
+   "n": 2,
+   "run": 4,
+   "seed": 20461257,
+   "method": "mts",
+   "generations": 25000,
+   "solution": "00",
+   "energy": 1,
+   "first_seed": 1,
+   "best_seed": 1,
+   "total": 4.904199158772826e-05,
+   "cpu": 4.904199158772826e-05,
+   "qpu": 0.0,
+   "tts": 2.7707994292490184e-05,
+   "trace": [
+    {
+     "Time": 2.7707994292490184e-05,
+     "Incumbent": 1
+    },
+    {
+     "Time": 4.904199158772826e-05,
+     "Incumbent": 1
+    }
+   ],
+   "job": null
+  }
+ ]
+}

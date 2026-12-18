@@ -1,0 +1,132 @@
+[
+ {
+  "n": 2,
+  "run": 0,
+  "seed": 20461217,
+  "method": "mts",
+  "generations": 5098,
+  "solution": "01",
+  "energy": 1,
+  "first_seed": 1,
+  "best_seed": 1,
+  "total": 0.009831584000494331,
+  "cpu": 0.009831584000494331,
+  "qpu": 0.0,
+  "tts": 0.009739375009514757,
+  "trace": [
+   {
+    "Time": 0.009739375009514757,
+    "Incumbent": 1
+   },
+   {
+    "Time": 0.009831584000494331,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 2,
+  "run": 1,
+  "seed": 20461227,
+  "method": "mts",
+  "generations": 5098,
+  "solution": "10",
+  "energy": 1,
+  "first_seed": 1,
+  "best_seed": 1,
+  "total": 6.795799708925188e-05,
+  "cpu": 6.795799708925188e-05,
+  "qpu": 0.0,
+  "tts": 3.533299414534122e-05,
+  "trace": [
+   {
+    "Time": 3.533299414534122e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 6.795799708925188e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 2,
+  "run": 2,
+  "seed": 20461237,
+  "method": "mts",
+  "generations": 5098,
+  "solution": "00",
+  "energy": 1,
+  "first_seed": 1,
+  "best_seed": 1,
+  "total": 5.254099960438907e-05,
+  "cpu": 5.254099960438907e-05,
+  "qpu": 0.0,
+  "tts": 2.874999873433262e-05,
+  "trace": [
+   {
+    "Time": 2.874999873433262e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 5.254099960438907e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 2,
+  "run": 3,
+  "seed": 20461247,
+  "method": "mts",
+  "generations": 5098,
+  "solution": "01",
+  "energy": 1,
+  "first_seed": 1,
+  "best_seed": 1,
+  "total": 4.579100641421974e-05,
+  "cpu": 4.579100641421974e-05,
+  "qpu": 0.0,
+  "tts": 2.5624011339984833e-05,
+  "trace": [
+   {
+    "Time": 2.5624011339984833e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 4.579100641421974e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 2,
+  "run": 4,
+  "seed": 20461257,
+  "method": "mts",
+  "generations": 5098,
+  "solution": "00",
+  "energy": 1,
+  "first_seed": 1,
+  "best_seed": 1,
+  "total": 4.3042004108428955e-05,
+  "cpu": 4.3042004108428955e-05,
+  "qpu": 0.0,
+  "tts": 2.4709004634991287e-05,
+  "trace": [
+   {
+    "Time": 2.4709004634991287e-05,
+    "Incumbent": 1
+   },
+   {
+    "Time": 4.3042004108428955e-05,
+    "Incumbent": 1
+   }
+  ],
+  "job": null
+ }
+]

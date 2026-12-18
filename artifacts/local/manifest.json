@@ -1,0 +1,30 @@
+{
+ "created": "2026-12-17T14:38:16.788344+00:00",
+ "config": {
+  "trials": 5,
+  "shots": 512,
+  "generations": 5000,
+  "workers": 4,
+  "environment": {
+   "cpu": "Apple M5 Max",
+   "ram_bytes": 38654705664,
+   "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+   "cores": 18,
+   "python": "3.15.2",
+   "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+   "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4",
+    "qiskit-ibm-runtime": "0.52.1"
+   },
+   "sources": {
+    "benchmark.py": "ed10062092ae2bbd6dddc5c19c3733e5b38a111a0ef23f90b16c4769813bb097",
+    "mts.cpp": "4f2ee3f5bee78ba959491b50de79f31826abb2688eb9f57bbe685fbd28ab5396",
+    "run.py": "9bc3da3ccd78613c4d8fa4f86e86d3e18a326618628e02cd25b28056098f3308",
+    "Makefile": "78e7065e13b413fdd035f72eb0186f0391224283ca66da62bd557dc83815766d"
+   }
+  }
+ }
+}

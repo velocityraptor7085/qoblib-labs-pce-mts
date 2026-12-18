@@ -1,0 +1,42 @@
+{
+ "results": [
+  {
+   "n": 11,
+   "run": 4,
+   "seed": 21361257,
+   "method": "mts",
+   "generations": 25000,
+   "solution": "00011101101",
+   "energy": 5,
+   "first_seed": 57,
+   "best_seed": 21,
+   "total": 5.124999734107405e-05,
+   "cpu": 5.124999734107405e-05,
+   "qpu": 0.0,
+   "tts": 2.95009984171167e-05,
+   "trace": [
+    {
+     "Time": 2.92089984171167e-05,
+     "Incumbent": 57
+    },
+    {
+     "Time": 2.9250998417116702e-05,
+     "Incumbent": 45
+    },
+    {
+     "Time": 2.9375998417116702e-05,
+     "Incumbent": 13
+    },
+    {
+     "Time": 2.95009984171167e-05,
+     "Incumbent": 5
+    },
+    {
+     "Time": 5.124999734107405e-05,
+     "Incumbent": 5
+    }
+   ],
+   "job": null
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+[
+ {
+  "n": 9,
+  "run": 0,
+  "seed": 21161217,
+  "method": "mts",
+  "generations": 35300,
+  "solution": "010110000",
+  "energy": 12,
+  "first_seed": 16,
+  "best_seed": 16,
+  "total": 0.04803070799971465,
+  "cpu": 0.04803070799971465,
+  "qpu": 0.0,
+  "tts": 4.1666995224744084e-05,
+  "trace": [
+   {
+    "Time": 4.145799522474408e-05,
+    "Incumbent": 16
+   },
+   {
+    "Time": 4.1666995224744084e-05,
+    "Incumbent": 12
+   },
+   {
+    "Time": 0.04803070799971465,
+    "Incumbent": 12
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 9,
+  "run": 1,
+  "seed": 21161227,
+  "method": "mts",
+  "generations": 35300,
+  "solution": "000110010",
+  "energy": 12,
+  "first_seed": 52,
+  "best_seed": 16,
+  "total": 0.046565124997869134,
+  "cpu": 0.046565124997869134,
+  "qpu": 0.0,
+  "tts": 3.7957990380734206e-05,
+  "trace": [
+   {
+    "Time": 3.78329903807342e-05,
+    "Incumbent": 52
+   },
+   {
+    "Time": 3.7957990380734206e-05,
+    "Incumbent": 12
+   },
+   {
+    "Time": 0.046565124997869134,
+    "Incumbent": 12
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 9,
+  "run": 2,
+  "seed": 21161237,
+  "method": "mts",
+  "generations": 35300,
+  "solution": "010110000",
+  "energy": 12,
+  "first_seed": 36,
+  "best_seed": 16,
+  "total": 0.04796149999310728,
+  "cpu": 0.04796149999310728,
+  "qpu": 0.0,
+  "tts": 5.670799397863448e-05,
+  "trace": [
+   {
+    "Time": 5.6499993978634476e-05,
+    "Incumbent": 36
+   },
+   {
+    "Time": 5.670799397863448e-05,
+    "Incumbent": 12
+   },
+   {
+    "Time": 0.04796149999310728,
+    "Incumbent": 12
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 9,
+  "run": 3,
+  "seed": 21161247,
+  "method": "mts",
+  "generations": 35300,
+  "solution": "010011000",
+  "energy": 12,
+  "first_seed": 32,
+  "best_seed": 16,
+  "total": 0.048637458006851375,
+  "cpu": 0.048637458006851375,
+  "qpu": 0.0,
+  "tts": 5.845800349675119e-05,
+  "trace": [
+   {
+    "Time": 5.787500349675119e-05,
+    "Incumbent": 32
+   },
+   {
+    "Time": 5.825000349675119e-05,
+    "Incumbent": 16
+   },
+   {
+    "Time": 5.845800349675119e-05,
+    "Incumbent": 12
+   },
+   {
+    "Time": 0.048637458006851375,
+    "Incumbent": 12
+   }
+  ],
+  "job": null
+ },
+ {
+  "n": 9,
+  "run": 4,
+  "seed": 21161257,
+  "method": "mts",
+  "generations": 35300,
+  "solution": "000011010",
+  "energy": 12,
+  "first_seed": 52,
+  "best_seed": 16,
+  "total": 0.04817854099383112,
+  "cpu": 0.04817854099383112,
+  "qpu": 0.0,
+  "tts": 3.466699886192381e-05,
+  "trace": [
+   {
+    "Time": 3.458299886192381e-05,
+    "Incumbent": 52
+   },
+   {
+    "Time": 3.466699886192381e-05,
+    "Incumbent": 12
+   },
+   {
+    "Time": 0.04817854099383112,
+    "Incumbent": 12
+   }
+  ],
+  "job": null
+ }
+]
